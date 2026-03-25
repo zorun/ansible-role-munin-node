@@ -37,3 +37,5 @@ munin_node_config: {
 #   "env.name": "bash"
 # }
 }
+
+munin_etc_path: /etc/munin

@@ -18,10 +18,33 @@
   pacman: name=munin-node state=present
   when: ansible_os_family == 'Archlinux'
 
+- name: Ensure munin-node is installed (FreeBSD and DragonflyBSD).
+  community.general.pkgng: name=munin-node state=present ignore_osver=true
+  when: ansible_os_family in ['FreeBSD','DragonFly']
+
+- name: Ensure munin-node is installed (Alpine).
+  community.general.apk: name=munin-node state=present
+  when: ansible_os_family == 'Alpine'
+
+- name: Ensure munin-node is installed (NetBSD).
+  community.general.pkgin: name=munin-node state=present
+  when: ansible_os_family == 'NetBSD'
+
+- name: Install initscript for munin-node (NetBSD).
+  file:
+    src: /usr/pkg/share/examples/rc.d/munin-node
+    path: /etc/rc.d/munin-node
+    state: link
+  when: ansible_os_family == 'NetBSD'
+
+- name: Ensure munin-node is installed (Suse).
+  community.general.zypper: name=munin-node state=present
+  when: ansible_os_family == 'Suse'
+
 - name: Copy munin-node configuration.
   template:
     src: munin-node.conf.j2
-    dest: /etc/munin/munin-node.conf
+    dest: "{{ munin_etc_path }}/munin-node.conf"
     owner: "{{ munin_node_user }}"
     group: "{{ munin_node_group }}"
     mode: 0644
@@ -30,7 +53,7 @@
 - name: Generate plugin configuration.
   template:
     src: plugin-conf.j2
-    dest: /etc/munin/plugin-conf.d/ansible.conf
+    dest: "{{ munin_etc_path }}/plugin-conf.d/ansible.conf"
     owner: "{{ munin_node_user }}"
     group: "{{ munin_node_group }}"
     mode: 0644

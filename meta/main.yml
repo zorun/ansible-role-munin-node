@@ -25,6 +25,21 @@ galaxy_info:
     - name: ArchLinux
       versions:
         - all
+    - name: FreeBSD
+      versions:
+        - all
+    - name: Alpine
+      versions:
+        - all
+    - name: NetBSD
+      versions:
+        - all
+    - name: Suse
+      versions:
+        - all
+    - name: DragonFly
+      versions:
+        - all
   galaxy_tags:
     - monitoring
     - system
